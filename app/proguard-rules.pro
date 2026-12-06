@@ -1,2 +1,3 @@
 -keep class com.duymanh.ramturbo.ShellUserService { *; }
--keep class com.duymanh.ramturbo.IShellService** { *; }
+-keep class com.duymanh.ramturbo.IShellService { *; }
+-keep class com.duymanh.ramturbo.IShellService$Stub { *; }

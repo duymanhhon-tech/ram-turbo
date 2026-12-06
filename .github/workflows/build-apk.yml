@@ -1,4 +1,4 @@
-name: Build RAM Turbo APK
+name: Build RAM Turbo v2.0 PRO APK
 
 on:
   push:
@@ -8,7 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -25,16 +24,18 @@ jobs:
           gradle-version: '8.7'
 
       - name: Accept Android SDK Licenses
-        run: yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+        run: yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Prepare APK output
-        run: cp app/build/outputs/apk/debug/app-debug.apk RAM-Turbo-v1.0.apk
+        run: |
+          mkdir -p output
+          cp app/build/outputs/apk/debug/app-debug.apk output/RAM-Turbo-v2.0.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: RAM-Turbo-v1.0-APK
-          path: RAM-Turbo-v1.0.apk
+          name: RAM-Turbo-v2.0-APK
+          path: output/RAM-Turbo-v2.0.apk

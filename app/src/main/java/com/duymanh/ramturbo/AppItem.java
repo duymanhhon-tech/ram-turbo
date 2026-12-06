@@ -3,15 +3,21 @@ package com.duymanh.ramturbo;
 import android.graphics.drawable.Drawable;
 
 public class AppItem {
-    public final String name;
-    public final String packageName;
-    public final Drawable icon;
-    public boolean whitelisted;
+    public String packageName;
+    public String appName;
+    public Drawable icon;
+    public int ramMb;
+    public boolean isRunning;
+    public boolean isLocked;
+    public boolean isSelected;
 
-    public AppItem(String name, String packageName, Drawable icon, boolean whitelisted) {
-        this.name = name;
+    public AppItem(String packageName, String appName, Drawable icon, int ramMb, boolean isRunning, boolean isLocked) {
         this.packageName = packageName;
+        this.appName = appName;
         this.icon = icon;
-        this.whitelisted = whitelisted;
+        this.ramMb = ramMb;
+        this.isRunning = isRunning;
+        this.isLocked = isLocked;
+        this.isSelected = isRunning && !isLocked;
     }
 }
